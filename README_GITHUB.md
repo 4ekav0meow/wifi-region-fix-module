@@ -3,7 +3,7 @@
 Version: `1.0`  
 Author: `4ekav0meow`
 
-Experimental Wi-Fi country code patch for devices running Oplus/ColorOS-based firmware where the Wi-Fi stack remains stuck on `CN` and does not expose the full 5 GHz channel set.
+Experimental Wi-Fi country code patch for rooted Android devices where the Wi-Fi stack remains stuck on a restrictive country code and does not expose the full 5 GHz channel set.
 
 This patch was created around a real-world Redmi Pad SE (`xun`) case where:
 
@@ -12,7 +12,7 @@ This patch was created around a real-world Redmi Pad SE (`xun`) case where:
 - 5 GHz support was partial
 - channel `144` was missing from the allowed 5 GHz set
 
-After applying the patch in the tested environment, Wi-Fi country code switched to `PA` and the 5 GHz channel list expanded to include DFS channels including `144`.
+After applying the patch in the tested environments, Wi-Fi country code switched to `PA` and the 5 GHz channel list expanded to include DFS channels including `144`.
 
 ## Purpose
 
@@ -45,12 +45,13 @@ Confirmed on:
 - codename: `xun`
 - firmware type: `Oplus/ColorOS-based port`
 - root environment: `KernelSU`
+- also confirmed by the author on at least one `LineageOS-based` system
 
 ## Compatibility
 
 ### Expected To Work Best On
 
-- Redmi/Xiaomi devices running Oplus/ColorOS-based ports
+- rooted Android systems where `cmd wifi force-country-code` is available
 - devices with the same or very similar Wi-Fi framework behavior
 - systems where `cmd wifi force-country-code` is available
 - systems where `resetprop` is available at `/data/adb/ksu/bin/resetprop`
@@ -58,13 +59,13 @@ Confirmed on:
 ### May Work On
 
 - other devices running Oplus/ColorOS ports
+- LineageOS-based systems
 - similar Qualcomm-based devices with comparable vendor Wi-Fi behavior
 - some rooted Android systems where the same property names and Wi-Fi config paths exist
 
 ### Not Expected To Work Reliably On
 
 - generic AOSP ROMs
-- LineageOS-style ROMs
 - Pixel-style ROMs
 - Samsung firmware
 - non-Oplus vendor stacks
@@ -88,7 +89,7 @@ It depends on several implementation details that vary a lot between vendors and
 - a `KernelSU`-style `resetprop` binary path:
   - `/data/adb/ksu/bin/resetprop`
 
-If any of those assumptions do not hold on another device, this module may do nothing or may behave incorrectly.
+Some systems may still work even without the `Oplus` property set, but if the required assumptions do not hold on another device, this module may do nothing or may behave incorrectly.
 
 ## Risks
 
@@ -165,13 +166,13 @@ Do not use this module if:
 
 You may want to keep this exact warning in the repository page:
 
-> Experimental module. Tested primarily on Redmi Pad SE (`xun`) with an Oplus/ColorOS-based port. Not a universal Android Wi-Fi fix. Use at your own risk.
+> Experimental module. Confirmed on Redmi Pad SE (`xun`) with an Oplus/ColorOS-based port and on at least one LineageOS-based system. Not a universal Android Wi-Fi fix. Use at your own risk.
 
 ## Credits
 
 - Author: `4ekav0meow`
 - Built around real debugging on Redmi Pad SE (`xun`)
-- Intended for research, testing, and recovery of missing 5 GHz channels on affected Oplus-based ports
+- Intended for research, testing, and recovery of missing 5 GHz channels on affected rooted Android systems
 
 ## License
 

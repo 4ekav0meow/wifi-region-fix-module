@@ -3,7 +3,7 @@
 Version `1.0`  
 Author `4ekav0meow`
 
-Experimental KernelSU/Magisk-style module for Wi-Fi region issues on Oplus/ColorOS-based firmware, created around Redmi Pad SE (`xun`).
+Experimental KernelSU/Magisk-style module for Wi-Fi region issues on rooted Android systems where Wi-Fi country handling remains stuck on a restrictive region and 5 GHz support is incomplete.
 
 ## What It Is
 
@@ -14,7 +14,7 @@ This module targets a specific class of issue where:
 - DFS channels such as `144` are missing
 - normal prop edits are not enough to move the Wi-Fi stack away from `CN`
 
-In the tested environment, applying this patch moved Wi-Fi country handling to `PA` and expanded the allowed 5 GHz channel set to include DFS channels including `144`.
+In the tested environments, applying this patch moved Wi-Fi country handling to `PA` and expanded the allowed 5 GHz channel set to include DFS channels including `144`.
 
 ## Tested On
 
@@ -22,18 +22,26 @@ In the tested environment, applying this patch moved Wi-Fi country handling to `
 - Codename: `xun`
 - Firmware base: `Oplus/ColorOS-based port`
 - Root environment: `KernelSU`
+- Also confirmed by the author on at least one `LineageOS-based` system
 
 ## Compatibility Summary
 
+Confirmed working:
+
+- Redmi Pad SE (`xun`) on an Oplus/ColorOS-based port
+- at least one LineageOS-based rooted system
+
 Best fit:
 
-- Redmi/Xiaomi devices on Oplus/ColorOS-based ports
-- similar rooted devices using the same Wi-Fi framework behavior
+- rooted systems where `cmd wifi force-country-code` is available
+- systems where Wi-Fi country handling can still be influenced from Android userspace
+- devices with similar Wi-Fi framework behavior
 
 May work:
 
 - other Oplus/ColorOS-based ports
-- similar Qualcomm-based devices with matching Wi-Fi stack assumptions
+- other LineageOS-based systems
+- similar rooted Android devices with matching Wi-Fi stack assumptions
 
 Not considered universal:
 
@@ -42,12 +50,13 @@ Not considered universal:
 - Pixel-style ROMs
 - Samsung firmware
 - non-Oplus vendor stacks
+ - devices where vendor HAL or firmware hard-locks the regulatory domain
 
 ## Important Warning
 
 This is not a clean universal Wi-Fi fix.
 
-The module is device- and firmware-specific. It modifies boot-time behavior, rewrites Wi-Fi config values, and may affect more than just Wi-Fi on unsupported systems.
+The module is still device- and firmware-sensitive. It modifies boot-time behavior, rewrites Wi-Fi config values, and may affect more than just Wi-Fi on unsupported systems.
 
 Use at your own risk.
 
@@ -63,18 +72,18 @@ Use at your own risk.
 
 ## Files
 
-- [module.prop](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/module.prop)
-- [post-fs-data.sh](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/post-fs-data.sh)
-- [service.sh](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/service.sh)
-- [README_GITHUB.md](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/README_GITHUB.md)
-- [CHANGELOG.md](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/CHANGELOG.md)
-- [LICENSE](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/LICENSE)
+- `module.prop`
+- `post-fs-data.sh`
+- `service.sh`
+- `README_GITHUB.md`
+- `CHANGELOG.md`
+- `LICENSE`
 
 ## Release Artifact
 
 Current packaged module:
 
-- [wifi-region-fix-module-v1.2.zip](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/wifi-region-fix-module-v1.2.zip)
+- `wifi-region-fix-module-v1.0.zip`
 
 ## Before You Use It
 
@@ -84,4 +93,4 @@ Current packaged module:
 
 ## Notes
 
-If you want the full compatibility explanation, device-specific caveats, and risk details, read [README_GITHUB.md](C:/Users/feklistov/Documents/Playground/wifi-region-fix-module/README_GITHUB.md).
+If you want the full compatibility explanation, device-specific caveats, and risk details, read `README_GITHUB.md`.
