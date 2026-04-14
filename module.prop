@@ -1,0 +1,6 @@
+id=wifi-region-fix
+name=WiFi Region Fix
+version=1.0
+versionCode=1
+author=4ekav0meow
+description=Forces PA Wi-Fi region props, rewrites WifiConfigStore, tries cmd wifi force-country-code PA, disables obvious China overlays when possible, and saves diagnostics.
